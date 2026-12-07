@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My E-Portfolio</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            background: #263859;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            border-radius: 10px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #263859;
+            color: white;
+            padding: 12px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .output {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .output img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            background: #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>MY E-PORTFOLIO</h1>
+    <p>My School Activities and Outputs</p>
+</header>
+
+<div class="container">
+    <h2>Student Information</h2>
+    <input type="text" placeholder="Student Name">
+    <input type="text" placeholder="Grade and Section">
+</div>
+
+<div class="container">
+    <h2>Add My Output</h2>
+
+    <label>Upload Your Picture:</label>
+    <input type="file" id="image" accept="image/*">
+
+    <label>What is your output?</label>
+    <input type="text" id="title"
+           placeholder="Example: Science Poster">
+
+    <label>Subject:</label>
+    <select id="subject">
+        <option>Mathematics</option>
+        <option>Science</option>
+        <option>English</option>
+        <option>Filipino</option>
+        <option>ICT</option>
+        <option>Araling Panlipunan</option>
+        <option>MAPEH</option>
+        <option>Other</option>
+    </select>
+
+    <label>Description:</label>
+    <textarea id="description"
+              placeholder="Describe your output..."></textarea>
+
+    <button onclick="addOutput()">ADD OUTPUT</button>
+</div>
+
+<div class="container">
+    <h2>My Collection of Outputs</h2>
+    <div id="gallery"></div>
+</div>
+
+<script>
+function addOutput() {
+    let file = document.getElementById("image").files[0];
+    let title = document.getElementById("title").value;
+    let subject = document.getElementById("subject").value;
+    let description =
+        document.getElementById("description").value;
+
+    if (!file || title.trim() === "") {
+        alert("Please upload an image and enter its title!");
+        return;
+    }
+
+    let reader = new FileReader();
+
+    reader.onload = function(e) {
+        let card = document.createElement("div");
+        card.className = "output";
+
+        let picture = document.createElement("img");
+        picture.src = e.target.result;
+
+        let heading = document.createElement("h3");
+        heading.textContent = title;
+
+        let sub = document.createElement("p");
+        sub.textContent = "Subject: " + subject;
+
+        let desc = document.createElement("p");
+        desc.textContent = description;
+
+        card.appendChild(picture);
+        card.appendChild(heading);
+        card.appendChild(sub);
+        card.appendChild(desc);
+
+        document.getElementById("gallery")
+                .appendChild(card);
+
+        document.getElementById("image").value = "";
+        document.getElementById("title").value = "";
+        document.getElementById("description").value = "";
+    };
+
+    reader.readAsDataURL(file);
+}
+</script>
+
+</body>
+</html>
